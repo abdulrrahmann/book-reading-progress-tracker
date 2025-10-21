@@ -8,4 +8,7 @@ const authRouter = require("./routes/auth-routes");
 // connect to database
 dbConnection();
 
+// routes
+app.use("/api/v1/auth", authRouter);
+
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
