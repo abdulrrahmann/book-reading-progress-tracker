@@ -2,7 +2,7 @@ const ReadingProgress = require("../models/ReadingProgress");
 
 const createReadingProgress = async (req, res) => {
   try {
-    const readingProgressData = req.body;
+    const readingProgressData = { ...req.body, user_id: req.user.userId };
 
     const readingProgress = await ReadingProgress.create(readingProgressData);
     if (!readingProgress) {
