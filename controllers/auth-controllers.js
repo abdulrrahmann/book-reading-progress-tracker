@@ -2,6 +2,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_LIFETIME = process.env.JWT_LIFETIME;
 
 const register = async (req, res) => {
   try {
@@ -14,7 +15,10 @@ const register = async (req, res) => {
         message: "Couldn't create the user",
       });
     }
-    const token = jwt.sign({ name, email }, JWT_SECRET);
+    const token = jwt.sign({ name, email, userId: user._id }, JWT_SECRET, {
+      expiresIn: JWT_LIFETIME,
+    });
+
     res.status(201).json({
       success: true,
       message: "User created successfully!",
@@ -53,7 +57,11 @@ const login = async (req, res) => {
         message: "Invalid credentials. Please try again later!",
       });
     }
-    const token = jwt.sign({ name: userExist.name, email }, JWT_SECRET);
+    const token = jwt.sign(
+      { name: userExist.name, email, userId: userExist._id },
+      JWT_SECRET,
+      { expiresIn: JWT_LIFETIME }
+    );
     res.status(200).json({
       success: true,
       message: "User loged successfully!",

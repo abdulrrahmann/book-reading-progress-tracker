@@ -60,7 +60,7 @@ const ReadingProgressSchema = new mongoose.Schema(
       required: false,
       validate: {
         validator: function (value) {
-          return value <= this.start_date;
+          return !value || value >= this.start_date;
         },
         message: "End date cann't be before start date!",
       },
@@ -70,7 +70,7 @@ const ReadingProgressSchema = new mongoose.Schema(
       required: false,
       validate: {
         validator: function (value) {
-          return value <= this.start_date;
+          return !value || value >= this.start_date;
         },
         message: "Last read date cann't be before start date!",
       },
