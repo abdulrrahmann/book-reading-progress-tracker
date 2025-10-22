@@ -85,15 +85,10 @@ const updateReadingProgress = async (req, res) => {
     const userId = req.user.userId;
     const readingProgressId = req.params.id;
     const readingProgressData = req.body;
-    if (
-      !readingProgressData ||
-      !readingProgressData?.book_title ||
-      !readingProgressData?.book_author
-    ) {
+    if (!readingProgressData) {
       return res.status(400).json({
         success: false,
-        message:
-          "reading progress object must be provided with at least those proprties: book_title and book_author. ",
+        message: "reading progress object must be provided. ",
       });
     }
     readingProgressData.user_id = userId;
