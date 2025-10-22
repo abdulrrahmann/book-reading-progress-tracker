@@ -8,6 +8,8 @@ const authRouter = require("./routes/auth-routes");
 // connect to database
 dbConnection();
 
+// middlewares
+app.use(express.json());
 // routes
 app.use("/api/v1/auth", authRouter);
 
