@@ -27,7 +27,7 @@ app.use(
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Welcome to book reading monitor API",
+    message: "Welcome to Book Reading Progress Tracker API",
   });
 });
 app.use("/api/v1/auth", authRouter);
